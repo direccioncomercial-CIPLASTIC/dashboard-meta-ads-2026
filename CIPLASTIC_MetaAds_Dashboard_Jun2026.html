@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIPLASTIC — Meta Ads Dashboard · Jun 1–3, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #07152C;
+    --navy-800: #0B1F42;
+    --navy-700: #102B5A;
+    --navy-600: #163572;
+    --navy-500: #1D4694;
+    --navy-100: #D4DEEF;
+    --navy-50: #EAF0F8;
+    --gold-900: #6B4E0A;
+    --gold-700: #A37A15;
+    --gold-500: #C9A227;
+    --gold-300: #E8CC75;
+    --gold-100: #F8EDCA;
+    --gold-50: #FDF8EC;
+    --white: #FFFFFF;
+    --gray-50: #F7F6F3;
+    --gray-100: #EEECE8;
+    --gray-200: #DDDBD4;
+    --gray-400: #9B9891;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --green-bg: #EAF3DE;
+    --green-text: #27500A;
+    --green-border: #639922;
+    --amber-bg: #FAEEDA;
+    --amber-text: #633806;
+    --amber-border: #BA7517;
+    --red-bg: #FCEBEB;
+    --red-text: #791F1F;
+    --red-border: #E24B4A;
+    --blue-bg: #E6F1FB;
+    --blue-text: #0C447C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  .header {
+    background: var(--navy-900);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold-500);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--gold-500);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy-900);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--white);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--navy-100);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .header-period {
+    text-align: right;
+  }
+  .period-label {
+    font-size: 10px;
+    color: var(--navy-100);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 400;
+  }
+  .period-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-300);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ── LAYOUT ─────────────────────────────────────── */
+  .page { max-width: 1200px; margin: 0 auto; padding: 32px; }
+
+  /* ── SECTION TITLE ──────────────────────────────── */
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-label span {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+  }
+
+  /* ── KPI CARDS ──────────────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 18px 16px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold-500);
+  }
+  .kpi-card.accent::before { background: var(--navy-600); }
+  .kpi-card.warn::before { background: var(--amber-border); }
+  .kpi-card.good::before { background: var(--green-border); }
+  .kpi-card.bad::before { background: var(--red-border); }
+  .kpi-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--navy-800);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--gray-400);
+  }
+  .kpi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 4px;
+  }
+  .kpi-badge.up { background: var(--green-bg); color: var(--green-text); }
+  .kpi-badge.down { background: var(--red-bg); color: var(--red-text); }
+  .kpi-badge.neutral { background: var(--amber-bg); color: var(--amber-text); }
+
+  /* ── AUDIENCE SPLIT BANNER ───────────────────────── */
+  .split-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .split-card {
+    background: var(--navy-800);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .split-card::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.06;
+    background: var(--gold-500);
+  }
+  .split-flag {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--gold-500);
+    line-height: 1;
+  }
+  .split-info { flex: 1; }
+  .split-name {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--navy-100);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .split-spend {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .split-spend span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--navy-100);
+    font-weight: 300;
+  }
+  .split-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .split-stat { display: flex; flex-direction: column; align-items: flex-end; }
+  .split-stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: var(--gold-300);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .split-stat-lbl {
+    font-size: 10px;
+    color: var(--navy-100);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .split-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.15); }
+
+  /* ── CHARTS ROW ─────────────────────────────────── */
+  .charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .chart-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .chart-title {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-600);
+    margin-bottom: 16px;
+  }
+
+  /* ── TABLES ─────────────────────────────────────── */
+  .table-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .table-title {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-600);
+  }
+  .table-meta {
+    font-size: 11px;
+    color: var(--gray-400);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr {
+    background: var(--navy-900);
+  }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--navy-100);
+    white-space: nowrap;
+  }
+  thead th.num { text-align: right; }
+  tbody tr:nth-child(odd) { background: var(--white); }
+  tbody tr:nth-child(even) { background: var(--gray-50); }
+  tbody tr:hover { background: var(--navy-50); }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-800);
+    vertical-align: middle;
+  }
+  td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  td.num.gold { color: var(--gold-700); font-weight: 500; }
+  td.num.strong { color: var(--navy-800); font-weight: 600; }
+  td.name-cell {
+    font-weight: 500;
+    color: var(--navy-800);
+    font-size: 12px;
+    max-width: 260px;
+  }
+  td.name-cell small {
+    display: block;
+    font-size: 10px;
+    color: var(--gray-400);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* ── STATUS BADGE ───────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .badge::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+  .badge-active {
+    background: var(--green-bg);
+    color: var(--green-text);
+  }
+  .badge-active::before { background: var(--green-border); }
+  .badge-inactive {
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  .badge-inactive::before { background: var(--gray-400); }
+  .badge-warning {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+  }
+  .badge-warning::before { background: var(--amber-border); }
+  .badge-danger {
+    background: var(--red-bg);
+    color: var(--red-text);
+  }
+  .badge-danger::before { background: var(--red-border); }
+  .badge-info {
+    background: var(--blue-bg);
+    color: var(--blue-text);
+  }
+  .badge-info::before { background: #185FA5; }
+
+  /* ── CPL BAR INLINE ─────────────────────────────── */
+  .cpl-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+  }
+  .cpl-bar-track {
+    flex: 1;
+    height: 4px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .cpl-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--navy-600);
+  }
+  .cpl-bar-fill.warn { background: var(--amber-border); }
+  .cpl-bar-fill.bad { background: var(--red-border); }
+
+  /* ── CALLOUT BOX ────────────────────────────────── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border-left: 3px solid;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-warn {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: var(--amber-text);
+  }
+  .callout-info {
+    background: var(--blue-bg);
+    border-color: #185FA5;
+    color: var(--blue-text);
+  }
+  .callout-good {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+  }
+  .callout-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .callout-body { font-size: 12px; line-height: 1.6; }
+  .callout-body strong { font-weight: 600; display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--navy-800);
+  }
+  .footer-brand span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--gray-400);
+    display: block;
+    font-weight: 300;
+    margin-top: 2px;
+  }
+  .footer-meta {
+    text-align: right;
+    font-size: 11px;
+    color: var(--gray-400);
+  }
+
+  /* ── LEGEND ─────────────────────────────────────── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--gray-600);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legend-swatch {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+
+  @media print {
+    .header { position: relative; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-mark">C</div>
+      <div class="logo-text">
+        <div class="logo-name">CIPLASTIC América</div>
+        <div class="logo-sub">Meta Ads · Performance Report</div>
+      </div>
+    </div>
+    <div class="header-period">
+      <div class="period-label">Periodo</div>
+      <div class="period-value">01 Jun — 03 Jun 2026 &nbsp;·&nbsp; 3 días</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- KPI CARDS -->
+  <div class="section-label"><span>Resumen ejecutivo</span></div>
+  <div class="kpi-grid">
+
+    <div class="kpi-card">
+      <div class="kpi-label">Gasto total</div>
+      <div class="kpi-value">$32,881</div>
+      <div class="kpi-sub">MXN · todas las campañas</div>
+    </div>
+
+    <div class="kpi-card accent">
+      <div class="kpi-label">Impresiones</div>
+      <div class="kpi-value">148,831</div>
+      <div class="kpi-sub">4 campañas activas con gasto</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Alcance</div>
+      <div class="kpi-value">85,949</div>
+      <div class="kpi-sub">personas únicas</div>
+    </div>
+
+    <div class="kpi-card good">
+      <div class="kpi-label">Contactos WA</div>
+      <div class="kpi-value">104</div>
+      <div class="kpi-sub">mensajes iniciados</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Resultados</div>
+      <div class="kpi-value">96</div>
+      <div class="kpi-sub">eventos atribuidos</div>
+    </div>
+
+    <div class="kpi-card warn">
+      <div class="kpi-label">CPL promedio</div>
+      <div class="kpi-value">$342</div>
+      <div class="kpi-sub">MXN por resultado</div>
+      <span class="kpi-badge down">↑ vs campañas pausadas</span>
+    </div>
+
+  </div>
+
+  <!-- CALLOUT ALERTA -->
+  <div class="callout callout-warn">
+    <span class="callout-icon">⚠</span>
+    <div class="callout-body">
+      <strong>CPL en campaña activa CA supera 3× el benchmark</strong>
+      Las campañas "Copy" (ya inactivas) entregaron CPL de $112–$217 MXN. Las versiones "Copy 2" actualmente activas registran $784–$1,025 MXN por resultado. Revisar creativos, audiencias y bid strategy antes de escalar presupuesto.
+    </div>
+  </div>
+
+  <!-- AUDIENCE SPLIT -->
+  <div class="section-label"><span>Segmentación de audiencia</span></div>
+  <div class="split-banner">
+    <div class="split-card">
+      <div class="split-flag">🇺🇸</div>
+      <div class="split-info">
+        <div class="split-name">California (CA)</div>
+        <div class="split-spend">$26,392 <span>MXN gastados</span></div>
+      </div>
+      <div class="split-stats">
+        <div class="split-stat">
+          <div class="split-stat-val">62</div>
+          <div class="split-stat-lbl">resultados</div>
+        </div>
+        <div class="split-divider"></div>
+        <div class="split-stat">
+          <div class="split-stat-val">$426</div>
+          <div class="split-stat-lbl">CPL MXN</div>
+        </div>
+      </div>
+    </div>
+    <div class="split-card">
+      <div class="split-flag">🇲🇽</div>
+      <div class="split-info">
+        <div class="split-name">Tijuana (TJ)</div>
+        <div class="split-spend">$6,490 <span>MXN gastados</span></div>
+      </div>
+      <div class="split-stats">
+        <div class="split-stat">
+          <div class="split-stat-val">34</div>
+          <div class="split-stat-lbl">resultados</div>
+        </div>
+        <div class="split-divider"></div>
+        <div class="split-stat">
+          <div class="split-stat-val">$191</div>
+          <div class="split-stat-lbl">CPL MXN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-title">Gasto y resultados por campaña</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#102B5A;"></span>Gasto (MXN)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#C9A227;"></span>Resultados</span>
+      </div>
+      <div style="position:relative;width:100%;height:280px;">
+        <canvas id="chartCampaigns" role="img" aria-label="Gasto y resultados por campaña CIPLASTIC. CA ABO Copy: $9,988/46. TJ CBO Copy: $3,353/30. TJ CBO Copy2: $3,137/4. CA ABO Copy2: $16,404/16.">
+          CA ABO Copy $9,988 46 resultados; TJ CBO Copy $3,353 30 resultados; TJ CBO Copy2 $3,137 4 resultados; CA ABO Copy2 $16,404 16 resultados.
+        </canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Distribución del gasto</div>
+      <div class="legend" id="donutLegend"></div>
+      <div style="position:relative;width:100%;height:260px;">
+        <canvas id="chartDonut" role="img" aria-label="Distribución del gasto entre audiencias. CA 80%, TJ 20%.">
+          California 80% del gasto; Tijuana 20% del gasto.
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGNS TABLE -->
+  <div class="section-label"><span>Campañas · nivel de campaña</span></div>
+  <div class="table-card">
+    <div class="table-header">
+      <span class="table-title">Desglose por campaña</span>
+      <span class="table-meta">Jun 1–3 · 4 campañas con gasto</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Campaña</th>
+          <th>Mercado</th>
+          <th>Status</th>
+          <th class="num">Gasto MXN</th>
+          <th class="num">Impresiones</th>
+          <th class="num">Alcance</th>
+          <th class="num">Resultados</th>
+          <th class="num">CPL MXN</th>
+          <th>CPL visual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">MAR_CA_PROSPECTING_WA_ABO — Copy<small>ABO · Contactos WA · California</small></td>
+          <td><span class="badge badge-info">🇺🇸 CA</span></td>
+          <td><span class="badge badge-inactive">Inactiva</span></td>
+          <td class="num strong">$9,987.75</td>
+          <td class="num">34,021</td>
+          <td class="num">20,279</td>
+          <td class="num">46</td>
+          <td class="num gold">$217</td>
+          <td>
+            <div class="cpl-bar-wrap">
+              <div class="cpl-bar-track"><div class="cpl-bar-fill" style="width:21%;"></div></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="name-cell">MAR_TJ_PROSPECTING_WA_CBO — Copy<small>CBO · Contactos WA · Tijuana</small></td>
+          <td><span class="badge badge-active">🇲🇽 TJ</span></td>
+          <td><span class="badge badge-inactive">Inactiva</span></td>
+          <td class="num strong">$3,352.87</td>
+          <td class="num">32,123</td>
+          <td class="num">23,844</td>
+          <td class="num">30</td>
+          <td class="num gold">$112</td>
+          <td>
+            <div class="cpl-bar-wrap">
+              <div class="cpl-bar-track"><div class="cpl-bar-fill" style="width:11%;"></div></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="name-cell">MAR_TJ_PROSPECTING_WA_CBO — Copy 2<small>CBO · Contactos WA · Tijuana</small></td>
+          <td><span class="badge badge-active">🇲🇽 TJ</span></td>
+          <td><span class="badge badge-active">Activa</span></td>
+          <td class="num strong">$3,136.65</td>
+          <td class="num">44,174</td>
+          <td class="num">27,848</td>
+          <td class="num">4</td>
+          <td class="num" style="color:var(--amber-text);">$784</td>
+          <td>
+            <div class="cpl-bar-wrap">
+              <div class="cpl-bar-track"><div class="cpl-bar-fill warn" style="width:76%;"></div></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="name-cell">MAR_CA_PROSPECTING_WA_ABO — Copy 2<small>ABO · Contactos WA · California</small></td>
+          <td><span class="badge badge-info">🇺🇸 CA</span></td>
+          <td><span class="badge badge-active">Activa</span></td>
+          <td class="num strong">$16,404.04</td>
+          <td class="num">38,513</td>
+          <td class="num">24,922</td>
+          <td class="num">16</td>
+          <td class="num" style="color:var(--red-text);">$1,025</td>
+          <td>
+            <div class="cpl-bar-wrap">
+              <div class="cpl-bar-track"><div class="cpl-bar-fill bad" style="width:100%;"></div></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AD SETS TABLE -->
+  <div class="section-label"><span>Conjuntos de anuncios · con gasto</span></div>
+  <div class="table-card">
+    <div class="table-header">
+      <span class="table-title">Ad sets activos y pausados con inversión</span>
+      <span class="table-meta">5 ad sets con gasto registrado</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Conjunto</th>
+          <th>Status</th>
+          <th class="num">Gasto MXN</th>
+          <th class="num">Contactos</th>
+          <th class="num">Resultados</th>
+          <th class="num">CPL MXN</th>
+          <th>Rendimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">WHATSAPP_TIJUANA_2026<small>Tijuana · Bid: Absolute OCPM</small></td>
+          <td><span class="badge badge-inactive">Inactivo</span></td>
+          <td class="num strong">$3,352.87</td>
+          <td class="num">30</td>
+          <td class="num">30</td>
+          <td class="num gold">$112</td>
+          <td><span class="badge badge-active">✓ Mejor CPL</span></td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_ES_10%<small>California · Similares 10% · ES</small></td>
+          <td><span class="badge badge-inactive">Inactivo</span></td>
+          <td class="num strong">$9,987.75</td>
+          <td class="num">54</td>
+          <td class="num">46</td>
+          <td class="num gold">$217</td>
+          <td><span class="badge badge-active">✓ Alto volumen</span></td>
+        </tr>
+        <tr>
+          <td class="name-cell">WHATSAPP_TIJUANA_2026<small>Tijuana · Versión activa</small></td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$3,136.65</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num" style="color:var(--amber-text);">$784</td>
+          <td><span class="badge badge-warning">⚠ CPL elevado</span></td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_ES_10%<small>California · Similares 10% · Activo</small></td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$10,385.44</td>
+          <td class="num">11</td>
+          <td class="num">11</td>
+          <td class="num" style="color:var(--red-text);">$944</td>
+          <td><span class="badge badge-danger">✕ Ineficiente</span></td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_SoCal_EN<small>SoCal · Inglés · Activo</small></td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$6,018.60</td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="num" style="color:var(--red-text);">$1,204</td>
+          <td><span class="badge badge-danger">✕ Ineficiente</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ADS TABLE -->
+  <div class="section-label"><span>Anuncios · top performers con gasto</span></div>
+
+  <div class="callout callout-good">
+    <span class="callout-icon">★</span>
+    <div class="callout-body">
+      <strong>Mejores anuncios del periodo</strong>
+      CA_ES_RINO_IMA4x5 y HERMES LIFT_VID (versión inactiva) concentran el mayor volumen de resultados con los CPL más competitivos del periodo. Priorizar reactivación/escalado de estos creativos.
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <span class="table-title">Anuncios con resultados &gt; 0</span>
+      <span class="table-meta">Ordenados por resultados ↓</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Anuncio</th>
+          <th>Ad Set</th>
+          <th>Status</th>
+          <th class="num">Gasto MXN</th>
+          <th class="num">Contactos</th>
+          <th class="num">Resultados</th>
+          <th class="num">CPL MXN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">CA_ES_RINO_IMA4x5<small>Imagen · Rhinoplastia · CA Español</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
+          <td><span class="badge badge-inactive">No entregando</span></td>
+          <td class="num strong">$9,920.81</td>
+          <td class="num">53</td>
+          <td class="num">45</td>
+          <td class="num gold">$220</td>
+        </tr>
+        <tr>
+          <td class="name-cell">HERMES LIFT_VID_15ENE2026<small>Video · Facelift · Dr. Hermes</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+          <td><span class="badge badge-inactive">No entregando</span></td>
+          <td class="num strong">$3,146.32</td>
+          <td class="num">25</td>
+          <td class="num">25</td>
+          <td class="num gold">$126</td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_EN_LIPO_Offer_Video1<small>Video · Lipo Oferta · CA Inglés</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$6,036.79</td>
+          <td class="num">6</td>
+          <td class="num">6</td>
+          <td class="num" style="color:var(--amber-text);">$1,006</td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_ES_RINO_VID2<small>Video · Rhinoplastia 2 · CA Español</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$5,046.49</td>
+          <td class="num">6</td>
+          <td class="num">6</td>
+          <td class="num" style="color:var(--red-text);">$841</td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_ES_RINO_Video<small>Video · Rhinoplastia · CA Español</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$3,780.92</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num" style="color:var(--red-text);">$945</td>
+        </tr>
+        <tr>
+          <td class="name-cell">MAMA_IMAGEN_MAYO<small>Imagen · Mes de la Madre</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+          <td><span class="badge badge-inactive">No entregando</span></td>
+          <td class="num strong">$190.01</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num gold">$48</td>
+        </tr>
+        <tr>
+          <td class="name-cell">CA_ES_FACE_Video_Testimonio1<small>Video · Testimonio · Facelift</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$1,263.65</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="num" style="color:var(--red-text);">$1,264</td>
+        </tr>
+        <tr>
+          <td class="name-cell">HERMES LIFT_VID_15ENE2026<small>Video · Facelift · Versión activa</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$1,241.50</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num" style="color:var(--gray-400);">—</td>
+        </tr>
+        <tr>
+          <td class="name-cell">MAMA_IMAGEN_MAYO<small>Imagen · Mes de la Madre · Activo</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$105.85</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="num gold">$106</td>
+        </tr>
+        <tr>
+          <td class="name-cell">RINO_IMAGEN_MAYO<small>Imagen · Rhinoplastia · Mayo</small></td>
+          <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+          <td><span class="badge badge-active">Activo</span></td>
+          <td class="num strong">$1,403.51</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="num" style="color:var(--red-text);">$1,404</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CPL CHART -->
+  <div class="section-label"><span>CPL comparativo · ad sets activos</span></div>
+  <div class="chart-card" style="margin-bottom:32px;">
+    <div class="chart-title">Costo por resultado (MXN) — ad sets con gasto activo vs pausado</div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-swatch" style="background:#0F6E56;"></span>CPL eficiente (&lt; $300)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#BA7517;"></span>CPL elevado ($300–$800)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#A32D2D;"></span>CPL crítico (&gt; $800)</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px;">
+      <canvas id="chartCPL" role="img" aria-label="Costo por resultado comparativo entre ad sets. WHATSAPP_TIJUANA inactivo $112, CA_ES_10% inactivo $217, WHATSAPP_TIJUANA activo $784, CA_ES_10% activo $944, CA_SoCal_EN $1204.">
+        CPL: TJ WA inactivo $112, CA ES10% inactivo $217, TJ WA activo $784, CA ES10% activo $944, CA SoCal EN $1204.
+      </canvas>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">
+      CIPLASTIC América
+      <span>Dirección de Estrategia Comercial Digital</span>
+    </div>
+    <div class="footer-meta">
+      Periodo: 1 — 3 junio 2026<br>
+      Cuenta: 1135249044408280<br>
+      Atribución: 7 días clic · 1 día vista
+    </div>
+  </div>
+
+</main>
+
+<!-- CHARTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#5F5E5A';
+
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+
+/* ── CAMPAIGN BAR CHART ─── */
+new Chart(document.getElementById('chartCampaigns'), {
+  type: 'bar',
+  data: {
+    labels: ['CA ABO\nCopy (inact.)', 'TJ CBO\nCopy (inact.)', 'TJ CBO\nCopy 2', 'CA ABO\nCopy 2'],
+    datasets: [
+      {
+        label: 'Gasto MXN',
+        data: [9987.75, 3352.87, 3136.65, 16404.04],
+        backgroundColor: ['#163572', '#163572', '#1D4694', '#1D4694'],
+        borderColor: ['#102B5A', '#102B5A', '#163572', '#163572'],
+        borderWidth: 1,
+        yAxisID: 'yGasto',
+        order: 2
+      },
+      {
+        label: 'Resultados',
+        data: [46, 30, 4, 16],
+        type: 'line',
+        backgroundColor: 'rgba(201,162,39,0.15)',
+        borderColor: '#C9A227',
+        borderWidth: 2,
+        pointBackgroundColor: '#C9A227',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        tension: 0.3,
+        yAxisID: 'yResultados',
+        order: 1
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.datasetIndex === 0
+            ? ' Gasto: $' + ctx.raw.toLocaleString('es-MX', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + ' MXN'
+            : ' Resultados: ' + ctx.raw
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      yGasto: {
+        type: 'linear', position: 'left',
+        ticks: {
+          callback: v => '$' + (v/1000).toFixed(0) + 'k',
+          font: { size: 10 }
+        },
+        grid: { color: gridColor }
+      },
+      yResultados: {
+        type: 'linear', position: 'right',
+        ticks: { font: { size: 10 } },
+        grid: { display: false },
+        min: 0
+      }
+    }
+  }
+});
+
+/* ── DONUT CHART ─── */
+const donutData = {
+  labels: ['California (CA)', 'Tijuana (TJ)'],
+  data: [26391.79, 6489.52]
+};
+const donutChart = new Chart(document.getElementById('chartDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: donutData.labels,
+    datasets: [{
+      data: donutData.data,
+      backgroundColor: ['#0B2447', '#C9A227'],
+      borderColor: isDark ? '#1a1a1a' : '#ffffff',
+      borderWidth: 3,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const pct = Math.round(ctx.raw / (26391.79+6489.52) * 100);
+            return ' $' + ctx.raw.toLocaleString('es-MX', {minimumFractionDigits: 0}) + ' MXN (' + pct + '%)';
+          }
+        }
+      }
+    }
+  }
+});
+const totalD = 26391.79 + 6489.52;
+const legend = document.getElementById('donutLegend');
+legend.innerHTML = donutData.labels.map((l,i) => {
+  const pct = Math.round(donutData.data[i]/totalD*100);
+  const bg = i===0 ? '#0B2447' : '#C9A227';
+  return `<span class="legend-item"><span class="legend-swatch" style="background:${bg};"></span>${l} ${pct}%</span>`;
+}).join('');
+
+/* ── CPL BAR CHART ─── */
+const cplLabels = ['TJ WA inactivo', 'CA ES10% inactivo', 'TJ WA activo', 'CA ES10% activo', 'CA SoCal EN'];
+const cplData = [112, 217, 784, 944, 1204];
+const cplColors = cplData.map(v =>
+  v < 300 ? '#0F6E56' : v < 800 ? '#BA7517' : '#A32D2D'
+);
+new Chart(document.getElementById('chartCPL'), {
+  type: 'bar',
+  data: {
+    labels: cplLabels,
+    datasets: [{
+      label: 'CPL MXN',
+      data: cplData,
+      backgroundColor: cplColors,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ' CPL: $' + ctx.raw.toLocaleString('es-MX') + ' MXN'
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: gridColor },
+        ticks: {
+          callback: v => '$' + v,
+          font: { size: 10 }
+        }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { font: { size: 11 } }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
