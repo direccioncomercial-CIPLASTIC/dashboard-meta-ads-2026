@@ -1,105 +1,91 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CIPLASTIC — Meta Ads Dashboard · Jun 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy-900:#07152C;--navy-800:#0B1F42;--navy-700:#102B5A;--navy-600:#163572;--navy-500:#1D4694;--navy-100:#D4DEEF;--navy-50:#EAF0F8;
-    --gold-900:#6B4E0A;--gold-700:#A37A15;--gold-500:#C9A227;--gold-300:#E8CC75;--gold-100:#F8EDCA;--gold-50:#FDF8EC;
-    --white:#FFFFFF;--gray-50:#F7F6F3;--gray-100:#EEECE8;--gray-200:#DDDBD4;--gray-400:#9B9891;--gray-600:#5F5E5A;--gray-800:#2C2C2A;
-    --green-bg:#EAF3DE;--green-text:#27500A;--green-border:#639922;
-    --amber-bg:#FAEEDA;--amber-text:#633806;--amber-border:#BA7517;
-    --red-bg:#FCEBEB;--red-text:#791F1F;--red-border:#E24B4A;
-    --blue-bg:#E6F1FB;--blue-text:#0C447C;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:14px;line-height:1.6;min-height:100vh;}
-  .header{background:var(--navy-900);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold-500);}
-  .header-inner{max-width:1200px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
-  .logo-block{display:flex;align-items:center;gap:14px;}
-  .logo-mark{width:38px;height:38px;background:var(--gold-500);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy-900);}
-  .logo-text{display:flex;flex-direction:column;}
-  .logo-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--white);}
-  .logo-sub{font-size:10px;color:var(--navy-100);letter-spacing:1.8px;text-transform:uppercase;font-weight:300;}
-  .header-period{text-align:right;}
-  .period-label{font-size:10px;color:var(--navy-100);text-transform:uppercase;letter-spacing:1.5px;}
-  .period-value{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold-300);font-weight:500;margin-top:2px;}
-  .page{max-width:1200px;margin:0 auto;padding:32px;}
-  .section-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
-  .section-label span{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gray-400);font-weight:500;}
-  .section-label::after{content:'';flex:1;height:1px;background:var(--gray-200);}
-  .kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:32px;}
-  .kpi-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:18px 16px 16px;position:relative;overflow:hidden;}
-  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-500);}
-  .kpi-card.accent::before{background:var(--navy-600);}
-  .kpi-card.warn::before{background:var(--amber-border);}
-  .kpi-card.good::before{background:var(--green-border);}
-  .kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-400);font-weight:500;margin-bottom:8px;}
-  .kpi-value{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy-800);line-height:1;margin-bottom:4px;}
-  .kpi-sub{font-size:11px;color:var(--gray-400);}
-  .split-banner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;}
-  .split-card{background:var(--navy-800);border-radius:10px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;overflow:hidden;}
-  .split-card::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;opacity:.06;background:var(--gold-500);}
-  .split-flag{font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold-500);line-height:1;}
-  .split-info{flex:1;}
-  .split-name{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--navy-100);font-weight:400;margin-bottom:4px;}
-  .split-spend{font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);line-height:1;}
-  .split-spend span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--navy-100);font-weight:300;}
-  .split-stats{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
-  .split-stat{display:flex;flex-direction:column;align-items:flex-end;}
-  .split-stat-val{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--gold-300);font-weight:500;line-height:1;}
-  .split-stat-lbl{font-size:10px;color:var(--navy-100);letter-spacing:1px;text-transform:uppercase;}
-  .split-divider{width:1px;height:36px;background:rgba(255,255,255,0.15);}
-  .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:32px;}
-  .chart-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:20px 24px;}
-  .chart-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-600);margin-bottom:16px;}
-  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-size:11px;color:var(--gray-600);}
-  .legend-item{display:flex;align-items:center;gap:5px;}
-  .legend-swatch{width:10px;height:10px;border-radius:2px;}
-  .table-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;margin-bottom:24px;}
-  .table-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;}
-  .table-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-600);}
-  .table-meta{font-size:11px;color:var(--gray-400);}
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  thead tr{background:var(--navy-900);}
-  thead th{padding:10px 14px;text-align:left;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:1.8px;color:var(--navy-100);white-space:nowrap;}
-  thead th.num{text-align:right;}
-  tbody tr:nth-child(odd){background:var(--white);}
-  tbody tr:nth-child(even){background:var(--gray-50);}
-  tbody tr:hover{background:var(--navy-50);}
-  td{padding:11px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-800);vertical-align:middle;}
-  td.num{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;}
-  td.num.gold{color:var(--gold-700);font-weight:500;}
-  td.num.strong{color:var(--navy-800);font-weight:600;}
-  td.name-cell{font-weight:500;color:var(--navy-800);font-size:12px;max-width:260px;}
-  td.name-cell small{display:block;font-size:10px;color:var(--gray-400);font-weight:400;margin-top:2px;}
-  .badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
-  .badge::before{content:'';width:5px;height:5px;border-radius:50%;}
-  .badge-active{background:var(--green-bg);color:var(--green-text);}.badge-active::before{background:var(--green-border);}
-  .badge-inactive{background:var(--gray-100);color:var(--gray-600);}.badge-inactive::before{background:var(--gray-400);}
-  .badge-warning{background:var(--amber-bg);color:var(--amber-text);}.badge-warning::before{background:var(--amber-border);}
-  .badge-danger{background:var(--red-bg);color:var(--red-text);}.badge-danger::before{background:var(--red-border);}
-  .badge-info{background:var(--blue-bg);color:var(--blue-text);}.badge-info::before{background:#185FA5;}
-  .badge-nd{background:var(--gray-100);color:var(--gray-600);}.badge-nd::before{background:var(--gray-400);}
-  .cpl-bar-wrap{display:flex;align-items:center;gap:8px;min-width:140px;}
-  .cpl-bar-track{flex:1;height:4px;background:var(--gray-100);border-radius:2px;overflow:hidden;}
-  .cpl-bar-fill{height:100%;border-radius:2px;background:var(--navy-600);}.cpl-bar-fill.warn{background:var(--amber-border);}.cpl-bar-fill.bad{background:var(--red-border);}
-  .callout{border-radius:8px;padding:14px 18px;margin-bottom:24px;border-left:3px solid;display:flex;gap:12px;align-items:flex-start;}
-  .callout-warn{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text);}
-  .callout-good{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);}
-  .callout-icon{font-size:16px;margin-top:1px;flex-shrink:0;}
-  .callout-body{font-size:12px;line-height:1.6;}
-  .callout-body strong{font-weight:600;display:block;margin-bottom:2px;font-size:13px;}
-  .footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center;}
-  .footer-brand{font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy-800);}
-  .footer-brand span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--gray-400);display:block;font-weight:300;margin-top:2px;}
-  .footer-meta{text-align:right;font-size:11px;color:var(--gray-400);}
-  @media print{.header{position:relative;}body{background:white;}}
+:root{--navy-900:#07152C;--navy-800:#0B1F42;--navy-700:#102B5A;--navy-600:#163572;--navy-500:#1D4694;--navy-100:#D4DEEF;--navy-50:#EAF0F8;--gold-900:#6B4E0A;--gold-700:#A37A15;--gold-500:#C9A227;--gold-300:#E8CC75;--gold-100:#F8EDCA;--white:#FFFFFF;--gray-50:#F7F6F3;--gray-100:#EEECE8;--gray-200:#DDDBD4;--gray-400:#9B9891;--gray-600:#5F5E5A;--gray-800:#2C2C2A;--green-bg:#EAF3DE;--green-text:#27500A;--green-border:#639922;--amber-bg:#FAEEDA;--amber-text:#633806;--amber-border:#BA7517;--red-bg:#FCEBEB;--red-text:#791F1F;--red-border:#E24B4A;--blue-bg:#E6F1FB;--blue-text:#0C447C;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:14px;line-height:1.6;}
+.header{background:var(--navy-900);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold-500);}
+.header-inner{max-width:1200px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+.logo-block{display:flex;align-items:center;gap:14px;}
+.logo-mark{width:38px;height:38px;background:var(--gold-500);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy-900);}
+.logo-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--white);}
+.logo-sub{font-size:10px;color:var(--navy-100);letter-spacing:1.8px;text-transform:uppercase;font-weight:300;}
+.header-period{text-align:right;}
+.period-label{font-size:10px;color:var(--navy-100);text-transform:uppercase;letter-spacing:1.5px;}
+.period-value{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold-300);font-weight:500;margin-top:2px;}
+.page{max-width:1200px;margin:0 auto;padding:32px;}
+.section-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.section-label span{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gray-400);font-weight:500;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gray-200);}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:32px;}
+.kpi-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:18px 16px 16px;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-500);}
+.kpi-card.accent::before{background:var(--navy-600);}
+.kpi-card.warn::before{background:var(--amber-border);}
+.kpi-card.good::before{background:var(--green-border);}
+.kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-400);font-weight:500;margin-bottom:8px;}
+.kpi-value{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy-800);line-height:1;margin-bottom:4px;}
+.kpi-sub{font-size:11px;color:var(--gray-400);}
+.split-banner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;}
+.split-card{background:var(--navy-800);border-radius:10px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;overflow:hidden;}
+.split-card::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;opacity:.06;background:var(--gold-500);}
+.split-flag{font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold-500);line-height:1;}
+.split-info{flex:1;}
+.split-name{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--navy-100);font-weight:400;margin-bottom:4px;}
+.split-spend{font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);line-height:1;}
+.split-spend span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--navy-100);font-weight:300;}
+.split-stats{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.split-stat{display:flex;flex-direction:column;align-items:flex-end;}
+.split-stat-val{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--gold-300);font-weight:500;line-height:1;}
+.split-stat-lbl{font-size:10px;color:var(--navy-100);letter-spacing:1px;text-transform:uppercase;}
+.split-divider{width:1px;height:36px;background:rgba(255,255,255,0.15);}
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:32px;}
+.chart-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:20px 24px;}
+.chart-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-600);margin-bottom:16px;}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-size:11px;color:var(--gray-600);}
+.legend-item{display:flex;align-items:center;gap:5px;}
+.legend-swatch{width:10px;height:10px;border-radius:2px;}
+.table-card{background:var(--white);border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.table-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;}
+.table-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray-600);}
+.table-meta{font-size:11px;color:var(--gray-400);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--navy-900);}
+thead th{padding:10px 14px;text-align:left;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:1.8px;color:var(--navy-100);white-space:nowrap;}
+thead th.num{text-align:right;}
+tbody tr:nth-child(odd){background:var(--white);}tbody tr:nth-child(even){background:var(--gray-50);}tbody tr:hover{background:var(--navy-50);}
+td{padding:11px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-800);vertical-align:middle;}
+td.num{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;}
+td.num.strong{color:var(--navy-800);font-weight:600;}
+td.name-cell{font-weight:500;color:var(--navy-800);font-size:12px;max-width:260px;}
+td.name-cell small{display:block;font-size:10px;color:var(--gray-400);font-weight:400;margin-top:2px;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;}
+.badge-active{background:var(--green-bg);color:var(--green-text);}.badge-active::before{background:var(--green-border);}
+.badge-inactive{background:var(--gray-100);color:var(--gray-600);}.badge-inactive::before{background:var(--gray-400);}
+.badge-warning{background:var(--amber-bg);color:var(--amber-text);}.badge-warning::before{background:var(--amber-border);}
+.badge-danger{background:var(--red-bg);color:var(--red-text);}.badge-danger::before{background:var(--red-border);}
+.badge-info{background:var(--blue-bg);color:var(--blue-text);}.badge-info::before{background:#185FA5;}
+.badge-nd{background:var(--gray-100);color:var(--gray-600);}.badge-nd::before{background:var(--gray-400);}
+.cpl-bar-wrap{display:flex;align-items:center;gap:8px;min-width:140px;}
+.cpl-bar-track{flex:1;height:4px;background:var(--gray-100);border-radius:2px;overflow:hidden;}
+.cpl-bar-fill{height:100%;border-radius:2px;background:var(--navy-600);}.cpl-bar-fill.warn{background:var(--amber-border);}.cpl-bar-fill.bad{background:var(--red-border);}
+.callout{border-radius:8px;padding:14px 18px;margin-bottom:24px;border-left:3px solid;display:flex;gap:12px;align-items:flex-start;}
+.callout-warn{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text);}
+.callout-good{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);}
+.callout-icon{font-size:16px;margin-top:1px;flex-shrink:0;}
+.callout-body{font-size:12px;line-height:1.6;}
+.callout-body strong{font-weight:600;display:block;margin-bottom:2px;font-size:13px;}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy-800);}
+.footer-brand span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--gray-400);display:block;font-weight:300;margin-top:2px;}
+.footer-meta{text-align:right;font-size:11px;color:var(--gray-400);}
 </style>
 </head>
 <body>
@@ -107,50 +93,49 @@
   <div class="header-inner">
     <div class="logo-block">
       <div class="logo-mark">C</div>
-      <div class="logo-text">
+      <div style="display:flex;flex-direction:column;">
         <div class="logo-name">CIPLASTIC América</div>
         <div class="logo-sub">Meta Ads · Performance Report</div>
       </div>
     </div>
     <div class="header-period">
       <div class="period-label">Periodo</div>
-      <div class="period-value">01 Jun — 08 Jun 2026 &nbsp;·&nbsp; 8 días</div>
+      <div class="period-value">01 Jun — 17 Jun 2026 &nbsp;·&nbsp; 17 días</div>
     </div>
   </div>
 </header>
-
 <main class="page">
 
-  <div class="section-label"><span>Resumen ejecutivo</span></div>
+  <div class="section-label"><span>Resumen ejecutivo · WA Prospecting</span></div>
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-label">Gasto total</div>
-      <div class="kpi-value">$113.4K</div>
-      <div class="kpi-sub">MXN · todas las campañas</div>
+      <div class="kpi-value">$226.8K</div>
+      <div class="kpi-sub">MXN · campañas WA</div>
     </div>
     <div class="kpi-card accent">
       <div class="kpi-label">Impresiones</div>
-      <div class="kpi-value">431K</div>
-      <div class="kpi-sub">4 campañas con gasto</div>
+      <div class="kpi-value">902K</div>
+      <div class="kpi-sub">2 campañas activas</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Alcance</div>
-      <div class="kpi-value">212K</div>
+      <div class="kpi-value">351K</div>
       <div class="kpi-sub">personas únicas</div>
     </div>
     <div class="kpi-card good">
       <div class="kpi-label">Contactos WA</div>
-      <div class="kpi-value">364</div>
+      <div class="kpi-value">646</div>
       <div class="kpi-sub">mensajes iniciados</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Resultados</div>
-      <div class="kpi-value">321</div>
+      <div class="kpi-value">556</div>
       <div class="kpi-sub">eventos atribuidos</div>
     </div>
     <div class="kpi-card warn">
       <div class="kpi-label">CPL promedio</div>
-      <div class="kpi-value">$353</div>
+      <div class="kpi-value">$408</div>
       <div class="kpi-sub">MXN por resultado</div>
     </div>
   </div>
@@ -158,16 +143,16 @@
   <div class="callout callout-warn">
     <span class="callout-icon">⚠</span>
     <div class="callout-body">
-      <strong>CPL activo CA supera 9.9× el CPL más eficiente del periodo</strong>
-      TJ CBO Copy 2 (activa) bajó a $96 MXN/resultado — excelente mejora vs semana anterior ($169). CA ABO Copy 2 persiste en $950 MXN. Revisar creativos y bid strategy en CA antes de escalar.
+      <strong>CA ABO Copy 2 concentra el 85% del gasto con CPL de $704 MXN</strong>
+      TJ CBO Copy 2 sigue siendo la campaña más eficiente del periodo: $120 MXN/resultado con 282 leads. Redistribuir presupuesto hacia TJ o revisar audiencias CA para mejorar eficiencia.
     </div>
   </div>
 
   <div class="callout callout-good">
     <span class="callout-icon">★</span>
     <div class="callout-body">
-      <strong>Nuevo mejor anuncio: VID_DRHERMES_FACELIFT_INTEGRAL_JUNIO</strong>
-      96 resultados · CPL $55 MXN · $5,292 MXN invertidos. El mejor rendimiento del mes hasta ahora.
+      <strong>Mejor anuncio: VID_DRHERMES_FACELIFT_INTEGRAL_JUNIO</strong>
+      112 resultados · CPL $65 MXN · $7,264 MXN invertidos
     </div>
   </div>
 
@@ -177,24 +162,24 @@
       <div class="split-flag">🇺🇸</div>
       <div class="split-info">
         <div class="split-name">California (CA)</div>
-        <div class="split-spend">$95,504 <span>MXN gastados</span></div>
+        <div class="split-spend">$193,018 <span>MXN gastados</span></div>
       </div>
       <div class="split-stats">
-        <div class="split-stat"><div class="split-stat-val">138</div><div class="split-stat-lbl">resultados</div></div>
+        <div class="split-stat"><div class="split-stat-val">274</div><div class="split-stat-lbl">resultados</div></div>
         <div class="split-divider"></div>
-        <div class="split-stat"><div class="split-stat-val">$692</div><div class="split-stat-lbl">CPL MXN</div></div>
+        <div class="split-stat"><div class="split-stat-val">$704</div><div class="split-stat-lbl">CPL MXN</div></div>
       </div>
     </div>
     <div class="split-card">
       <div class="split-flag">🇲🇽</div>
       <div class="split-info">
         <div class="split-name">Tijuana (TJ)</div>
-        <div class="split-spend">$17,896 <span>MXN gastados</span></div>
+        <div class="split-spend">$33,776 <span>MXN gastados</span></div>
       </div>
       <div class="split-stats">
-        <div class="split-stat"><div class="split-stat-val">183</div><div class="split-stat-lbl">resultados</div></div>
+        <div class="split-stat"><div class="split-stat-val">282</div><div class="split-stat-lbl">resultados</div></div>
         <div class="split-divider"></div>
-        <div class="split-stat"><div class="split-stat-val">$98</div><div class="split-stat-lbl">CPL MXN</div></div>
+        <div class="split-stat"><div class="split-stat-val">$120</div><div class="split-stat-lbl">CPL MXN</div></div>
       </div>
     </div>
   </div>
@@ -203,7 +188,8 @@
     <div class="chart-card">
       <div class="chart-title">Gasto y resultados por campaña</div>
       <div class="legend">
-        <span class="legend-item"><span class="legend-swatch" style="background:#102B5A;"></span>Gasto (MXN)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1D4694;"></span>CA (Gasto)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0F6E56;"></span>TJ (Gasto)</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#C9A227;"></span>Resultados</span>
       </div>
       <div style="position:relative;width:100%;height:280px;"><canvas id="chartCampaigns"></canvas></div>
@@ -215,11 +201,11 @@
     </div>
   </div>
 
-  <div class="section-label"><span>Campañas · nivel de campaña</span></div>
+  <div class="section-label"><span>Campañas</span></div>
   <div class="table-card">
     <div class="table-header">
       <span class="table-title">Desglose por campaña</span>
-      <span class="table-meta">Jun 1–8 · 4 campañas con gasto</span>
+      <span class="table-meta">Jun 1–17 · 2 campañas WA Prospecting</span>
     </div>
     <table>
       <thead><tr>
@@ -229,45 +215,19 @@
       </tr></thead>
       <tbody><tr>
       <td class="name-cell">MAR _TJ_PROSPECTING_WA_CBO - Copy 2<small>CBO · Contactos WA · Tijuana</small></td>
-      <td><span class="badge badge-active">🇲🇽 TJ</span></td>
-      <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$14,543.02</td>
-      <td class="num">188,769</td>
-      <td class="num">86,821</td>
-      <td class="num">152</td>
-      <td class="num" style="color:var(--gold-700);">$96</td>
-      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill " style="width:10%;"></div></div></div></td>
-    </tr><tr>
-      <td class="name-cell">MAR _TJ_PROSPECTING_WA_CBO - Copy<small>CBO · Contactos WA · Tijuana</small></td>
-      <td><span class="badge badge-active">🇲🇽 TJ</span></td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$3,353.05</td>
-      <td class="num">32,125</td>
-      <td class="num">23,844</td>
-      <td class="num">31</td>
-      <td class="num" style="color:var(--gold-700);">$108</td>
-      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill " style="width:11%;"></div></div></div></td>
-    </tr><tr>
-      <td class="name-cell">MAR_CA_PROSPECTING_WA_ABO - Copy<small>ABO · Contactos WA · California</small></td>
-      <td><span class="badge badge-info">🇺🇸 CA</span></td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$9,987.80</td>
-      <td class="num">34,022</td>
-      <td class="num">20,279</td>
-      <td class="num">48</td>
-      <td class="num" style="color:var(--gold-700);">$208</td>
-      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill " style="width:22%;"></div></div></div></td>
-    </tr><tr>
+      <td><span class="badge badge-active">🇲🇽 TJ</span></td><td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$33,775.85</td>
+      <td class="num">519,483</td><td class="num">206,921</td>
+      <td class="num">282</td>
+      <td class="num" style="color:var(--gold-700);">$120</td>
+      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill " style="width:17%;"></div></div></div></td></tr><tr>
       <td class="name-cell">MAR_CA_PROSPECTING_WA_ABO - Copy 2<small>ABO · Contactos WA · California</small></td>
-      <td><span class="badge badge-info">🇺🇸 CA</span></td>
-      <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$85,516.05</td>
-      <td class="num">176,345</td>
-      <td class="num">81,168</td>
-      <td class="num">90</td>
-      <td class="num" style="color:var(--red-text);">$950</td>
-      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill bad" style="width:100%;"></div></div></div></td>
-    </tr></tbody>
+      <td><span class="badge badge-info">🇺🇸 CA</span></td><td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$193,017.58</td>
+      <td class="num">383,266</td><td class="num">144,386</td>
+      <td class="num">274</td>
+      <td class="num" style="color:var(--amber-text);">$704</td>
+      <td><div class="cpl-bar-wrap"><div class="cpl-bar-track"><div class="cpl-bar-fill warn" style="width:100%;"></div></div></div></td></tr></tbody>
     </table>
   </div>
 
@@ -275,7 +235,7 @@
   <div class="table-card">
     <div class="table-header">
       <span class="table-title">Ad sets con inversión</span>
-      <span class="table-meta">5 ad sets con gasto</span>
+      <span class="table-meta">3 ad sets</span>
     </div>
     <table>
       <thead><tr>
@@ -285,44 +245,22 @@
       <tbody><tr>
       <td class="name-cell">WHATSAPP_TIJUANA_2026<small>Bid: ABSOLUTE_OCPM</small></td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$14,543.02</td>
-      <td class="num">165</td>
-      <td class="num">153</td>
-      <td class="num" style="color:var(--gold-700);">$95</td>
-      <td><span class="badge badge-active">✓ Eficiente</span></td>
-    </tr><tr>
-      <td class="name-cell">WHATSAPP_TIJUANA_2026<small>Bid: ABSOLUTE_OCPM</small></td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$3,353.05</td>
-      <td class="num">32</td>
-      <td class="num">31</td>
-      <td class="num" style="color:var(--gold-700);">$108</td>
-      <td><span class="badge badge-active">✓ Eficiente</span></td>
-    </tr><tr>
-      <td class="name-cell">CA_ES_10%<small>Bid: ABSOLUTE_OCPM</small></td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$9,987.80</td>
-      <td class="num">56</td>
-      <td class="num">48</td>
-      <td class="num" style="color:var(--gold-700);">$208</td>
-      <td><span class="badge badge-active">✓ Eficiente</span></td>
-    </tr><tr>
-      <td class="name-cell">CA_ES_10%<small>Bid: ABSOLUTE_OCPM</small></td>
-      <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$46,894.67</td>
-      <td class="num">64</td>
-      <td class="num">53</td>
-      <td class="num" style="color:var(--red-text);">$885</td>
-      <td><span class="badge badge-danger">✕ Ineficiente</span></td>
-    </tr><tr>
+      <td class="num strong">$33,775.85</td>
+      <td class="num">312</td><td class="num">282</td>
+      <td class="num" style="color:var(--gold-700);">$120</td>
+      <td><span class="badge badge-active">✓ Eficiente</span></td></tr><tr>
       <td class="name-cell">CA_SoCal_EN<small>Bid: ABSOLUTE_OCPM</small></td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$38,650.83</td>
-      <td class="num">48</td>
-      <td class="num">37</td>
-      <td class="num" style="color:var(--red-text);">$1,045</td>
-      <td><span class="badge badge-danger">✕ Ineficiente</span></td>
-    </tr></tbody>
+      <td class="num strong">$87,723.59</td>
+      <td class="num">184</td><td class="num">148</td>
+      <td class="num" style="color:var(--amber-text);">$593</td>
+      <td><span class="badge badge-warning">⚠ Elevado</span></td></tr><tr>
+      <td class="name-cell">CA_ES_10%<small>Bid: ABSOLUTE_OCPM</small></td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$105,293.99</td>
+      <td class="num">150</td><td class="num">126</td>
+      <td class="num" style="color:var(--red-text);">$836</td>
+      <td><span class="badge badge-danger">✕ Ineficiente</span></td></tr></tbody>
     </table>
   </div>
 
@@ -341,123 +279,93 @@
       <td class="name-cell">VID_DRHERMES_FACELIFT_INTEGRAL_JUNIO</td>
       <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$5,292.49</td>
-      <td class="num">101</td>
-      <td class="num">96</td>
-      <td class="num" style="color:var(--gold-700);">$55</td>
-    </tr><tr>
-      <td class="name-cell">CA_ES_RINO_IMA4x5</td>
-      <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
-      <td><span class="badge badge-nd">No entregando</span></td>
-      <td class="num strong">$9,920.86</td>
-      <td class="num">54</td>
-      <td class="num">46</td>
-      <td class="num" style="color:var(--gold-700);">$216</td>
-    </tr><tr>
+      <td class="num strong">$7,264.07</td>
+      <td class="num">121</td><td class="num">112</td>
+      <td class="num" style="color:var(--gold-700);">$65</td></tr><tr>
+      <td class="name-cell">VID_DRHERMES_FACELIFT_PIEL_CA_ES</td>
+      <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$45,404.25</td>
+      <td class="num">118</td><td class="num">97</td>
+      <td class="num" style="color:var(--amber-text);">$468</td></tr><tr>
       <td class="name-cell">VID_DRHERMES_RINOPLASTIA_JUNIO - Copy</td>
       <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$2,491.92</td>
-      <td class="num">30</td>
-      <td class="num">28</td>
-      <td class="num" style="color:var(--gold-700);">$89</td>
-    </tr><tr>
-      <td class="name-cell">HERMES LIFT_VID_15ENE2026</td>
-      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$3,146.50</td>
-      <td class="num">27</td>
-      <td class="num">26</td>
-      <td class="num" style="color:var(--gold-700);">$121</td>
-    </tr><tr>
-      <td class="name-cell">VID_DRHERMES_FACELIFT_PIEL_CA_ES</td>
-      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
-      <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$2,200.36</td>
-      <td class="num">20</td>
-      <td class="num">19</td>
-      <td class="num" style="color:var(--gold-700);">$116</td>
-    </tr><tr>
-      <td class="name-cell">CA_ES_RINO_Video</td>
-      <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
-      <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$13,724.80</td>
-      <td class="num">18</td>
-      <td class="num">17</td>
-      <td class="num" style="color:var(--red-text);">$807</td>
-    </tr><tr>
+      <td class="num strong">$7,785.72</td>
+      <td class="num">87</td><td class="num">82</td>
+      <td class="num" style="color:var(--gold-700);">$95</td></tr><tr>
       <td class="name-cell">CA_ES_RINO_VID2</td>
       <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$9,720.52</td>
-      <td class="num">17</td>
-      <td class="num">14</td>
-      <td class="num" style="color:var(--amber-text);">$694</td>
-    </tr><tr>
-      <td class="name-cell">CA_EN_LIPO_Offer_Video1.</td>
-      <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
+      <td class="num strong">$39,690.03</td>
+      <td class="num">76</td><td class="num">67</td>
+      <td class="num" style="color:var(--amber-text);">$592</td></tr><tr>
+      <td class="name-cell">VID_DRHERMES_FACELIFT_PIEL_CA_ES</td>
+      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$9,735.88</td>
-      <td class="num">13</td>
-      <td class="num">13</td>
-      <td class="num" style="color:var(--amber-text);">$749</td>
-    </tr><tr>
+      <td class="num strong">$4,458.18</td>
+      <td class="num">34</td><td class="num">31</td>
+      <td class="num" style="color:var(--gold-700);">$144</td></tr><tr>
+      <td class="name-cell">CA_ES_RINO_Video</td>
+      <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$27,304.75</td>
+      <td class="num">26</td><td class="num">25</td>
+      <td class="num" style="color:var(--red-text);">$1,092</td></tr><tr>
       <td class="name-cell">VID_TESTIMONIO_CALIFORNIA_CINDY_JUNIO - Copy 3</td>
       <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$10,492.86</td>
-      <td class="num">19</td>
-      <td class="num">13</td>
-      <td class="num" style="color:var(--red-text);">$807</td>
-    </tr><tr>
+      <td class="num strong">$24,717.45</td>
+      <td class="num">35</td><td class="num">22</td>
+      <td class="num" style="color:var(--red-text);">$1,124</td></tr><tr>
       <td class="name-cell">VID_TESTIMONIO_CALIFORNIA_CINDY_JUNIO - Copy</td>
       <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$11,697.64</td>
-      <td class="num">13</td>
-      <td class="num">11</td>
-      <td class="num" style="color:var(--red-text);">$1,063</td>
-    </tr><tr>
-      <td class="name-cell">VID_DRHERMES_FACELIFT_PIEL_CA_ES</td>
+      <td class="num strong">$19,400.96</td>
+      <td class="num">23</td><td class="num">18</td>
+      <td class="num" style="color:var(--red-text);">$1,078</td></tr><tr>
+      <td class="name-cell">MAMA_IMAGEN_MAYO</td>
+      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$3,915.79</td>
+      <td class="num">22</td><td class="num">17</td>
+      <td class="num" style="color:var(--gold-700);">$230</td></tr><tr>
+      <td class="name-cell">IMG_DRHERMES_FACELIFT_PIEL_CA_EN</td>
       <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$18,438.05</td>
-      <td class="num">16</td>
-      <td class="num">11</td>
-      <td class="num" style="color:var(--red-text);">$1,676</td>
-    </tr><tr>
+      <td class="num strong">$5,607.45</td>
+      <td class="num">15</td><td class="num">14</td>
+      <td class="num" style="color:var(--amber-text);">$401</td></tr><tr>
+      <td class="name-cell">CA_EN_LIPO_Offer_Video1.</td>
+      <td style="font-size:11px;color:var(--gray-600);">CA_SoCal_EN</td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$9,894.99</td>
+      <td class="num">14</td><td class="num">14</td>
+      <td class="num" style="color:var(--amber-text);">$707</td></tr><tr>
       <td class="name-cell">CA_ES_FACE_Video_Testimonio1</td>
       <td style="font-size:11px;color:var(--gray-600);">CA_ES_10%</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$8,105.97</td>
-      <td class="num">12</td>
-      <td class="num">9</td>
-      <td class="num" style="color:var(--red-text);">$901</td>
-    </tr><tr>
-      <td class="name-cell">MAMA_IMAGEN_MAYO</td>
-      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
-      <td><span class="badge badge-inactive">Inactiva</span></td>
-      <td class="num strong">$190.01</td>
-      <td class="num">4</td>
-      <td class="num">4</td>
-      <td class="num" style="color:var(--gold-700);">$48</td>
-    </tr><tr>
+      <td class="num strong">$11,659.61</td>
+      <td class="num">17</td><td class="num">10</td>
+      <td class="num" style="color:var(--red-text);">$1,166</td></tr><tr>
       <td class="name-cell">VID_DRHERMES_RINOPLASTIA_JUNIO</td>
       <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$803.00</td>
-      <td class="num">4</td>
-      <td class="num">4</td>
-      <td class="num" style="color:var(--gold-700);">$201</td>
-    </tr><tr>
-      <td class="name-cell">MAMA_IMAGEN_MAYO</td>
+      <td class="num strong">$1,292.56</td>
+      <td class="num">11</td><td class="num">10</td>
+      <td class="num" style="color:var(--gold-700);">$129</td></tr><tr>
+      <td class="name-cell">VID_DRHERMES_FACELIFT_INTEGRAL_JUNIO - Copy 1</td>
       <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
       <td><span class="badge badge-active">Activa</span></td>
-      <td class="num strong">$162.22</td>
-      <td class="num">2</td>
-      <td class="num">2</td>
-      <td class="num" style="color:var(--gold-700);">$81</td>
-    </tr></tbody>
+      <td class="num strong">$1,432.70</td>
+      <td class="num">11</td><td class="num">10</td>
+      <td class="num" style="color:var(--gold-700);">$143</td></tr><tr>
+      <td class="name-cell">CA_ES_LIPO_Offer_Video1. - Copy</td>
+      <td style="font-size:11px;color:var(--gray-600);">WHATSAPP_TIJUANA_2026</td>
+      <td><span class="badge badge-active">Activa</span></td>
+      <td class="num strong">$1,818.07</td>
+      <td class="num">11</td><td class="num">10</td>
+      <td class="num" style="color:var(--gold-700);">$182</td></tr></tbody>
     </table>
   </div>
 
@@ -469,62 +377,23 @@
       <span class="legend-item"><span class="legend-swatch" style="background:#BA7517;"></span>Elevado ($300–$800)</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#A32D2D;"></span>Crítico (&gt;$800)</span>
     </div>
-    <div style="position:relative;width:100%;height:220px;"><canvas id="chartCPL"></canvas></div>
+    <div style="position:relative;width:100%;height:200px;"><canvas id="chartCPL"></canvas></div>
   </div>
 
   <div class="footer">
     <div class="footer-brand">CIPLASTIC América<span>Dirección de Estrategia Comercial Digital</span></div>
-    <div class="footer-meta">Periodo: 01–08 Jun 2026<br>Cuenta: 1135249044408280<br>Atribución: 7 días clic · 1 día vista</div>
+    <div class="footer-meta">Periodo: 01–17 Jun 2026<br>Cuenta: 1135249044408280<br>Atribución: 7 días clic · 1 día vista</div>
   </div>
 
 </main>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-Chart.defaults.color = '#5F5E5A';
-const gridColor = 'rgba(0,0,0,0.06)';
-
-new Chart(document.getElementById('chartCampaigns'), {
-  type: 'bar',
-  data: {
-    labels: ['CA ABO - Copy', 'TJ CBO - Copy', 'TJ CBO - Copy 2', 'CA ABO - Copy 2'],
-    datasets: [
-      { label:'Gasto MXN', data:[9987.8, 3353.05, 14543.02, 85516.05], backgroundColor:['#163572', '#163572', '#1D4694', '#1D4694'], yAxisID:'yGasto', order:2 },
-      { label:'Resultados', data:[48, 31, 152, 90], type:'line', borderColor:'#C9A227', backgroundColor:'rgba(201,162,39,0.15)', borderWidth:2, pointBackgroundColor:'#C9A227', pointRadius:5, tension:0.3, yAxisID:'yResultados', order:1 }
-    ]
-  },
-  options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx => ctx.datasetIndex===0 ? ' Gasto: $'+ctx.raw.toLocaleString('es-MX',{maximumFractionDigits:0})+' MXN' : ' Resultados: '+ctx.raw } } },
-    scales:{
-      x:{ grid:{display:false}, ticks:{font:{size:9}} },
-      yGasto:{ type:'linear', position:'left', ticks:{ callback: v=>'$'+(v/1000).toFixed(0)+'k', font:{size:10} }, grid:{color:gridColor} },
-      yResultados:{ type:'linear', position:'right', ticks:{font:{size:10}}, grid:{display:false}, min:0 }
-    }
-  }
-});
-
-const caG=95503.85, tjG=17896.07;
-new Chart(document.getElementById('chartDonut'), {
-  type:'doughnut',
-  data:{ labels:['California (CA)','Tijuana (TJ)'], datasets:[{ data:[caG,tjG], backgroundColor:['#0B2447','#C9A227'], borderColor:'#fff', borderWidth:3, hoverOffset:6 }] },
-  options:{ responsive:true, maintainAspectRatio:false, cutout:'65%',
-    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx => ' $'+ctx.raw.toLocaleString('es-MX',{maximumFractionDigits:0})+' MXN ('+Math.round(ctx.raw/(caG+tjG)*100)+'%)' } } }
-  }
-});
-document.getElementById('donutLegend').innerHTML = ['California (CA)','Tijuana (TJ)'].map((l,i)=>{
-  const v=i===0?caG:tjG, bg=i===0?'#0B2447':'#C9A227';
-  return `<span class="legend-item"><span class="legend-swatch" style="background:${bg};"></span>${l} ${Math.round(v/(caG+tjG)*100)}%</span>`;
-}).join('');
-
-new Chart(document.getElementById('chartCPL'), {
-  type:'bar',
-  data:{ labels:['WHATSAPP_TIJUANA_2026', 'WHATSAPP_TIJUANA_2026 ✕', 'CA_ES_10% ✕', 'CA_ES_10%', 'CA_SoCal_EN'], datasets:[{ data:[95.05, 108.16, 208.08, 884.81, 1044.62], backgroundColor:['#0F6E56', '#0F6E56', '#0F6E56', '#A32D2D', '#A32D2D'], borderRadius:4 }] },
-  options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx=>' CPL: $'+ctx.raw.toLocaleString('es-MX')+' MXN' } } },
-    scales:{ x:{ grid:{color:gridColor}, ticks:{ callback:v=>'$'+v, font:{size:10} } }, y:{ grid:{display:false}, ticks:{font:{size:10}} } }
-  }
-});
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.color='#5F5E5A';
+const gc='rgba(0,0,0,0.06)';
+new Chart(document.getElementById('chartCampaigns'),{type:'bar',data:{labels:['TJ CBO - Copy 2', 'CA ABO - Copy 2'],datasets:[{label:'Gasto MXN',data:[33775.85, 193017.58],backgroundColor:['#0F6E56', '#1D4694'],yAxisID:'yGasto',order:2},{label:'Resultados',data:[282, 274],type:'line',borderColor:'#C9A227',backgroundColor:'rgba(201,162,39,0.15)',borderWidth:2,pointBackgroundColor:'#C9A227',pointRadius:5,tension:0.3,yAxisID:'yResultados',order:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.datasetIndex===0?' Gasto: $'+ctx.raw.toLocaleString('es-MX',{maximumFractionDigits:0})+' MXN':' Resultados: '+ctx.raw}}},scales:{x:{grid:{display:false},ticks:{font:{size:9}}},yGasto:{type:'linear',position:'left',ticks:{callback:v=>'$'+(v/1000).toFixed(0)+'k',font:{size:10}},grid:{color:gc}},yResultados:{type:'linear',position:'right',ticks:{font:{size:10}},grid:{display:false},min:0}}}});
+const caG=193017.58,tjG=33775.85;
+new Chart(document.getElementById('chartDonut'),{type:'doughnut',data:{labels:['California (CA)','Tijuana (TJ)'],datasets:[{data:[caG,tjG],backgroundColor:['#0B2447','#C9A227'],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' $'+ctx.raw.toLocaleString('es-MX',{maximumFractionDigits:0})+' MXN ('+Math.round(ctx.raw/(caG+tjG)*100)+'%)'}}}}}); 
+document.getElementById('donutLegend').innerHTML=['California (CA)','Tijuana (TJ)'].map((l,i)=>{const v=i===0?caG:tjG,bg=i===0?'#0B2447':'#C9A227';return`<span class="legend-item"><span class="legend-swatch" style="background:${bg};"></span>${l} ${Math.round(v/(caG+tjG)*100)}%</span>`;}).join('');
+new Chart(document.getElementById('chartCPL'),{type:'bar',data:{labels:['WHATSAPP_TIJUANA_2026', 'CA_SoCal_EN', 'CA_ES_10%'],datasets:[{data:[119.77, 592.73, 835.67],backgroundColor:['#0F6E56', '#BA7517', '#A32D2D'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' CPL: $'+ctx.raw.toLocaleString('es-MX')+' MXN'}}},scales:{x:{grid:{color:gc},ticks:{callback:v=>'$'+v,font:{size:10}}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
 </script>
-</body>
-</html>
+</body></html>
